@@ -4,13 +4,13 @@
 
 Write a contract in the docstring of a small Python function. Python Formal uses Z3 to look for a counterexample to your code and for gaps in the contract itself. It can also generate a proof that Lean 4 checks.
 
-[Try the offline demo](#try-the-demo) · [Watch the 30-second video](docs/cookies.mp4) · [Read a generated proof](proofs/Cookies.lean) · [Language and limits](docs/reference.md)
+[Try the demo](https://carlosplanchon.github.io/python-formal/) · [Watch the 30-second video](docs/cookies.mp4) · [Read a generated proof](proofs/Cookies.lean) · [Language and limits](docs/reference.md)
 
 [![A machine has five cookies. You order three and get zero. Did it break the rule?](docs/preview.png)](docs/cookies.mp4)
 
 ## Try the demo
 
-Open [docs/index.html](docs/index.html) in a browser after downloading the project. Pick an answer, change one rule, then change one line of code. **Code & proof** shows the checked examples. The page works offline and illustrates saved results.
+Open [the demo](https://carlosplanchon.github.io/python-formal/) in a browser. Pick an answer, change one rule, then change one line of code. **Code & proof** shows the checked examples. The page illustrates saved results. It also works offline: download the project and open [docs/index.html](docs/index.html).
 
 To run Z3 yourself, use Python 3.11 to 3.15 from the project root.
 
