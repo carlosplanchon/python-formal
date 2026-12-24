@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python-formal"
+dynamic = ["version"]
+description = "Find counterexamples and ambiguous contracts in a small Python subset with Z3 and optional Lean 4 proofs."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["z3-solver==4.15.4.0"]
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Carlos A. Planchón" }]
+keywords = ["formal-verification", "contracts", "z3", "lean4", "symbolic-execution"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.scripts]
+python-formal = "python_formal.__main__:main"
+
+[tool.setuptools]
+packages = ["python_formal"]
+
+[tool.setuptools.package-data]
+python_formal = ["*.lean"]
+
+[tool.setuptools.dynamic]
+version = {attr = "python_formal.__version__"}
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

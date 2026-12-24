@@ -1,0 +1,5 @@
+include CONTRIBUTING.md lean-toolchain pf.py demo.py
+recursive-include examples *.py
+recursive-include proofs *.lean
+recursive-include docs *.html *.png *.md *.mp4
+recursive-include tests *.py

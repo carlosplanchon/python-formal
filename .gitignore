@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Lean build products
+.lake/
+*.olean
+*.ilean
+*.olean.*
+
+# Local proofs and editor files
+/local-proofs/
+.DS_Store
+.idea/
+.vscode/

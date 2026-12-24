@@ -1,0 +1,66 @@
+name: Check Python Formal
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python ${{ matrix.python }} with Z3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install the package
+        run: python -m pip install .
+      - name: Exercise the installed command outside the source tree
+        run: |
+          cd "$RUNNER_TEMP"
+          python-formal --version
+          python-formal "$GITHUB_WORKSPACE/examples/reader.py"
+      - name: Run tests and the terminal demo
+        run: |
+          python -m unittest discover -s tests -v
+          python demo.py
+
+  proofs:
+    name: Python 3.12 with Z3 and Lean 4
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Install the package
+        run: python -m pip install .
+      - name: Install the pinned Lean toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends elan zstd
+          elan toolchain install "$(cat lean-toolchain)"
+          lean --version
+      - name: Check the exported theorems and reject false claims
+        run: |
+          python -m unittest discover -s tests -v
+          python demo.py --lean
+          for proof in proofs/*.lean; do lean "$proof"; done
